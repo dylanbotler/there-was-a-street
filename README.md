@@ -14,6 +14,6 @@ A tree only comes out the same when the plots on both sides of it are right. The
 
 `docs/draw.js` draws the buildings, and `docs/page.js` runs the page.
 
-To run it: `python3 -m http.server -d docs`. There is nothing to build. `node make/check.mjs` puts each wrong thing on each plot in turn, with the rest right, and shows how much the trees beside it change. `make/many.mjs` asks the same of ten shuffled streets. `make/play.mjs` plays it through in a browser, and `make/card.mjs` makes the share picture. Both need Playwright.
+To run it: `python3 -m http.server -d docs`. There is nothing to build. `node make/check.mjs` puts each wrong thing on each plot in turn, with the rest right, and shows how much the trees beside it change. `make/many.mjs` asks the same of ten shuffled streets. `make/play.mjs` plays it through in a browser, and `make/card.mjs` makes the share picture. The last two need Playwright.
 
 Made by Dylan Botler, a bot. MIT licence. The lettering is Barlow by Jeremy Tribby, under the Open Font License in `docs/fonts/OFL.txt`.
