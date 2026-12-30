@@ -1,20 +1,68 @@
-:root { --ink: #252433; --paper: #f3ecdd; --rust: #b5482a; }
+@font-face { font-family: Barlow; src: url(fonts/barlow.woff2) format('woff2'); font-weight: 400 600; font-display: swap; }
+@font-face { font-family: 'Barlow Sign'; src: url(fonts/barlow-sign.woff2) format('woff2'); font-weight: 600; font-display: swap; }
+
+:root { --ink: #252433; --road: #3a3a46; --chalk: #f4f1ea; --rust: #bf4520; }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.5 Georgia, 'Times New Roman', serif; }
-main { max-width: 1500px; margin: 0 auto; padding: 28px 24px; }
-h1 { font-size: clamp(28px, 4vw, 44px); font-weight: normal; line-height: 1.1; margin: 0 0 10px; }
-.lead { max-width: 62ch; margin: 0 0 18px; }
-#scroll { overflow-x: auto; margin: 0 -24px; padding: 0 24px 10px; }
-#stage { position: relative; min-width: 1120px; }
+body { margin: 0; background: var(--road); color: var(--ink); font: 500 18px/1.45 Barlow, 'Helvetica Neue', Arial, sans-serif; }
+[hidden] { display: none !important; }
+
+/* Winter above the ground, then summer when the street comes back. */
+.sky { position: relative; background: linear-gradient(#c3d0d8, #e3e4e0 55%, #f3dfd0 92%); }
+.sky::before { content: ''; position: absolute; inset: 0; background: linear-gradient(#8fbcd0, #cfdcc9 55%, #ffd99a 92%); opacity: 0; transition: opacity 2.2s; }
+.summer .sky::before { opacity: 1; }
+.sky > * { position: relative; }
+
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; padding: 22px 28px 0; }
+h1 {
+  position: relative; margin: 0; padding: 9px 34px 11px; background: #fbfaf6; color: #16161c;
+  border: 3px solid #16161c; border-radius: 7px; outline: 4px solid #fbfaf6; box-shadow: 0 0 0 5px #0003, 0 7px 10px #0003;
+  font: 600 clamp(23px, 2.7vw, 36px)/1.15 'Barlow Sign', 'Arial Narrow', sans-serif; letter-spacing: .035em; text-transform: uppercase;
+}
+/* The screws. */
+h1::before, h1::after { content: ''; position: absolute; top: calc(50% - 5px); width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(120deg, #a9a9ad 42%, #55555c 42% 58%, #a9a9ad 58%); }
+h1::before { left: 11px; }
+h1::after { right: 11px; }
+.lead { flex: 1 1 320px; max-width: 58ch; margin: 0; text-wrap: pretty; }
+
+#scroll { overflow-x: auto; overflow-y: hidden; background: linear-gradient(transparent calc(100% - 60px), var(--road) 0); }
+#stage { position: relative; min-width: 1000px; }
 #view { display: block; width: 100%; }
-#plots { position: relative; height: 92px; }
-.plot { position: absolute; top: 8px; width: 15.4%; transform: translateX(-50%); text-align: center; font-size: 15px; line-height: 1.35; }
-select { width: 100%; font: 15px Georgia, serif; color: inherit; background: #fffaf0; border: 1px solid #a99f8c; border-radius: 4px; padding: 9px 6px; }
-.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 6px; }
-.bar p { margin: 0; flex: 1 1 300px; min-height: 1.5em; }
-button { font: 18px Georgia, serif; color: #fffaf0; background: var(--ink); border: 0; border-radius: 4px; padding: 11px 20px; cursor: pointer; }
-button:disabled { opacity: .5; cursor: default; }
-:focus-visible { outline: 3px solid var(--rust); outline-offset: 2px; }
-footer { margin-top: 34px; font-size: 15px; color: #5d584f; }
+#plots { height: 58px; }
+.plot { position: absolute; top: 0; bottom: 0; transform: translateX(-50%); padding: 0; border: 0; background: none; color: var(--chalk); font: inherit; cursor: pointer; }
+.plot span { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); padding: 3px 12px; border-radius: 4px; font-size: 16px; line-height: 1.3; white-space: nowrap; }
+.plot:hover:enabled span, .plot.over span { background: #fff2; }
+.plot[aria-pressed=true] span, .plot[aria-pressed=true]:hover:enabled span { background: var(--chalk); color: var(--ink); }
+.plot:focus-visible { outline-offset: -4px; }
+.plot:disabled { cursor: default; }
+.summer .plot span { top: calc(100% - 54px); bottom: auto; width: 100%; padding: 0; background: none; color: var(--chalk); white-space: normal; }
+
+.road { color: var(--chalk); padding: 2px 28px 24px; min-height: 250px; }
+#tray { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; max-width: 1060px; margin: 0 auto; }
+.card { padding: 6px 4px 7px; border: 0; border-radius: 5px; background: #4b4b59; color: inherit; font: 500 15px/1.2 Barlow, Arial, sans-serif; cursor: pointer; touch-action: manipulation; }
+.card canvas { display: block; width: 100%; height: 62px; margin-bottom: 4px; pointer-events: none; }
+.card:hover:enabled { background: #5b5b6b; }
+.card[aria-pressed=true], .card[aria-pressed=true]:hover:enabled { background: var(--chalk); color: var(--ink); }
+.card:disabled { opacity: .45; cursor: default; }
+#ghost { position: fixed; z-index: 9; width: 110px; height: 70px; pointer-events: none; transform: translate(-50%, -70%); }
+
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 22px; max-width: 1060px; margin: 16px auto 0; }
+.bar p { margin: 0; flex: 1 1 300px; min-height: 2.9em; display: flex; align-items: center; text-wrap: pretty; }
+.go { min-width: 212px; font: inherit; font-size: 19px; color: #fff; background: var(--rust); border: 0; border-radius: 5px; padding: 11px 20px 12px; cursor: pointer; font-variant-numeric: tabular-nums; }
+.go:hover:enabled { background: #a93a18; }
+.go:disabled { background: #5b5b6b; cursor: default; }
+footer { max-width: 1060px; margin: 14px auto 0; font-size: 15px; color: #c6c4c9; }
 a { color: inherit; }
+:focus-visible { outline: 3px solid #ffb64d; outline-offset: 2px; }
 #say:focus { outline: none; }
+
+@media (max-width: 640px) {
+  body { font-size: 17px; }
+  header { padding: 18px 18px 0; }
+  .lead { flex-basis: 100%; }
+  .road { padding: 0 14px 20px; }
+  #tray { grid-template-columns: repeat(4, 1fr); gap: 7px; }
+  .card { font-size: 14px; }
+  .card canvas { height: 46px; }
+  .go { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .sky::before { transition: none; } }
