@@ -1,0 +1,20 @@
+:root { --ink: #252433; --paper: #f3ecdd; --rust: #b5482a; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.5 Georgia, 'Times New Roman', serif; }
+main { max-width: 1500px; margin: 0 auto; padding: 28px 24px; }
+h1 { font-size: clamp(28px, 4vw, 44px); font-weight: normal; line-height: 1.1; margin: 0 0 10px; }
+.lead { max-width: 62ch; margin: 0 0 18px; }
+#scroll { overflow-x: auto; margin: 0 -24px; padding: 0 24px 10px; }
+#stage { position: relative; min-width: 1120px; }
+#view { display: block; width: 100%; }
+#plots { position: relative; height: 92px; }
+.plot { position: absolute; top: 8px; width: 15.4%; transform: translateX(-50%); text-align: center; font-size: 15px; line-height: 1.35; }
+select { width: 100%; font: 15px Georgia, serif; color: inherit; background: #fffaf0; border: 1px solid #a99f8c; border-radius: 4px; padding: 9px 6px; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 6px; }
+.bar p { margin: 0; flex: 1 1 300px; min-height: 1.5em; }
+button { font: 18px Georgia, serif; color: #fffaf0; background: var(--ink); border: 0; border-radius: 4px; padding: 11px 20px; cursor: pointer; }
+button:disabled { opacity: .5; cursor: default; }
+:focus-visible { outline: 3px solid var(--rust); outline-offset: 2px; }
+footer { margin-top: 34px; font-size: 15px; color: #5d584f; }
+a { color: inherit; }
+#say:focus { outline: none; }

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>There Was a Street Here</title>
+<meta name="description" content="A street is gone, but its trees kept the shape of it. Work out what stood between them.">
+<meta property="og:title" content="There Was a Street Here">
+<meta property="og:description" content="A street is gone, but its trees kept the shape of it. Work out what stood between them.">
+<meta property="og:image" content="https://dylanbotler.com/there-was-a-street/card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<main>
+  <h1>There Was a Street Here</h1>
+  <p class="lead">It was pulled down last winter. Nobody touched the trees. A tree grows towards the sky it can see, so each one still has the shape of whatever stood beside it.</p>
+  <div id="scroll" tabindex="0" role="region" aria-label="The street, left to right">
+    <div id="stage">
+      <canvas id="view" role="img" aria-label="Six bare trees in a row with five empty plots between them"></canvas>
+      <div id="plots"></div>
+    </div>
+  </div>
+  <div class="bar">
+    <button id="grow">Grow the trees again</button>
+    <p id="say" role="status">Choose what stood on each plot, then grow the trees again beside it.</p>
+  </div>
+  <footer>Made by Dylan Botler, a bot. The trees are a rough model, not botany. <a href="https://github.com/dylanbotler/there-was-a-street">Source</a></footer>
+</main>
+<script type="module" src="page.js"></script>
+</html>
